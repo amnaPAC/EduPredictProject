@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -7,9 +8,6 @@ from pathlib import Path
 
 # ---------------------------------------------------------
 # EduPredict - Student Academic Outcome Prediction
-# Uses the saved ANN model, StandardScaler and LabelEncoder.
-# Keep these three files in the same GitHub repository:
-# edupredict_model1.keras, scaler.pkl, label_encoder.pkl
 # ---------------------------------------------------------
 
 st.set_page_config(
@@ -18,34 +16,133 @@ st.set_page_config(
     layout="wide"
 )
 
+# ---------------------------------------------------------
+# CUSTOM DESIGN
+# ---------------------------------------------------------
+
 st.markdown("""
 <style>
-    .main {background-color: #f7f9fc;}
-    .block-container {padding-top: 2rem; padding-bottom: 2rem;}
-    .hero {
-        padding: 1.5rem 1.8rem;
-        border-radius: 16px;
-        background: linear-gradient(110deg, #101b65, #2456a6);
-        color: white;
-        margin-bottom: 1.2rem;
-    }
-    .hero h1 {color: white; margin: 0;}
-    .hero p {color: #e7edff; margin-bottom: 0;}
-    .result {
-        padding: 1.2rem;
-        border-radius: 12px;
-        background: white;
-        border: 1px solid #e1e7f0;
-        text-align: center;
-    }
-    .small-note {color: #64748b; font-size: 0.9rem;}
+
+.stApp {
+    background: #F3F6FA;
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1250px;
+}
+
+.hero {
+    background: linear-gradient(110deg, #243B70, #456B9E);
+    padding: 28px 32px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(30, 50, 90, 0.10);
+}
+
+.hero h1 {
+    color: #FFFFFF;
+    font-size: 36px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.hero p {
+    color: #E6EDF7;
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+h2, h3 {
+    color: #263B61 !important;
+}
+
+p, label, .stMarkdown {
+    color: #34445C;
+}
+
+div[data-testid="stSelectbox"],
+div[data-testid="stNumberInput"] {
+    background: transparent;
+}
+
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    border-radius: 9px;
+}
+
+input {
+    background-color: #FFFFFF !important;
+}
+nhi hua kuch bhi aesa 
+
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+div.stButton > button {
+    background: #365B91;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+div.stButton > button:hover {
+    background: #284773;
+    color: white;
+    border: none;
+}
+
+.result-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #DCE4EF;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(30, 50, 90, 0.06);
+}
+
+.result-card h2 {
+    font-size: 30px;
+    margin: 0;
+    color: #365B91 !important;
+}
+
+.result-card p {
+    color: #718096;
+    margin-bottom: 0;
+}
+
+.small-note {
+    color: #718096;
+    font-size: 13px;
+}
+
+div[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border-radius: 10px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
+
+# ---------------------------------------------------------
+# MODEL FILES
+# ---------------------------------------------------------
+
 MODEL_DIR = Path(__file__).resolve().parent
+
 MODEL_PATH = MODEL_DIR / "edupredict_model1.keras"
 SCALER_PATH = MODEL_DIR / "scaler.pkl"
 ENCODER_PATH = MODEL_DIR / "label_encoder.pkl"
+
 
 FEATURES = [
     "Marital Status",
@@ -70,41 +167,102 @@ FEATURES = [
     "Curricular units 1st sem (without evaluations)"
 ]
 
+
 @st.cache_resource
 def load_artifacts():
-    missing = [p.name for p in (MODEL_PATH, SCALER_PATH, ENCODER_PATH) if not p.exists()]
+
+    missing = [
+        p.name for p in
+        (MODEL_PATH, SCALER_PATH, ENCODER_PATH)
+        if not p.exists()
+    ]
+
     if missing:
         raise FileNotFoundError(
-            "Missing project file(s): " + ", ".join(missing) +
-            ". Upload all three model files to the same GitHub repository as app.py."
+            "Missing files: " + ", ".join(missing)
         )
+
     model = tf.keras.models.load_model(MODEL_PATH)
     scaler = joblib.load(SCALER_PATH)
     encoder = joblib.load(ENCODER_PATH)
+
     return model, scaler, encoder
+
+
+# ---------------------------------------------------------
+# HEADER
+# ---------------------------------------------------------
 
 st.markdown("""
 <div class="hero">
-  <h1>🎓 EduPredict</h1>
-  <p>Student Academic Outcome Prediction using an Artificial Neural Network</p>
+    <h1>🎓 EduPredict</h1>
+    <p>Student Academic Outcome Prediction using an Artificial Neural Network</p>
 </div>
 """, unsafe_allow_html=True)
 
 st.write(
-    "Enter the student's personal, admission and first-semester academic "
+    "Enter the student's personal, admission and academic "
     "information to estimate the likely academic outcome."
 )
+
 st.info(
-    "EduPredict provides an estimated outcome — Dropout, Enrolled or Graduate. "
-    "It is a decision-support prediction, not a guarantee of a student's future result."
+    "EduPredict estimates one of three outcomes: "
+    "Dropout, Enrolled or Graduate. "
+    "The prediction is an estimate, not a guarantee."
 )
 
-# User-friendly labels mapped to the original numeric values used by the model.
-def select_code(label, options, key):
-    selected_label = st.selectbox(label, list(options.keys()), key=key)
-    return options[selected_label]
 
-yes_no = {"No": 0, "Yes": 1}
+# ---------------------------------------------------------
+# DROPDOWN HELPER
+# ---------------------------------------------------------
+
+def select_code(label, options, key):
+
+    selected = st.selectbox(
+        label,
+        list(options.keys()),
+        key=key
+    )
+
+    return options[selected]
+
+
+yes_no = {
+    "No": 0,
+    "Yes": 1
+}
+
+
+# ---------------------------------------------------------
+# GRADE OPTIONS
+# Letter grades are converted to representative
+# numerical values expected by the trained model.
+# ---------------------------------------------------------
+
+previous_grade_options = {
+    "A+ (Excellent)": 190,
+    "A (Very Good)": 170,
+    "B+ (Good)": 150,
+    "B (Above Average)": 130,
+    "C (Average)": 110,
+    "D (Below Average)": 90,
+    "F (Fail)": 40
+}
+
+semester_grade_options = {
+    "A+ (Excellent)": 19.0,
+    "A (Very Good)": 17.0,
+    "B+ (Good)": 15.0,
+    "B (Above Average)": 13.0,
+    "C (Average)": 11.0,
+    "D (Below Average)": 9.0,
+    "F (Fail)": 4.0
+}
+
+
+# ---------------------------------------------------------
+# PERSONAL AND ADMISSION OPTIONS
+# ---------------------------------------------------------
 
 marital_options = {
     "Single": 1,
@@ -208,70 +366,210 @@ father_qualification_options = {
     "Higher education - doctorate": 44
 }
 
-st.subheader("1. Personal and admission information")
+
+# ---------------------------------------------------------
+# SECTION 1: PERSONAL AND ADMISSION INFORMATION
+# ---------------------------------------------------------
+
+st.subheader("1. Personal and Admission Information")
+
 c1, c2, c3 = st.columns(3)
 
 with c1:
-    marital_status = select_code("Marital status", marital_options, "marital")
-    application_order = select_code("Application preference", application_options, "application")
-    attendance = select_code("Attendance type", attendance_options, "attendance")
-    gender = select_code("Gender", {"Female": 0, "Male": 1}, "gender")
+
+    marital_status = select_code(
+        "Marital status",
+        marital_options,
+        "marital"
+    )
+
+    application_order = select_code(
+        "Application preference",
+        application_options,
+        "application"
+    )
+
+    attendance = select_code(
+        "Attendance type",
+        attendance_options,
+        "attendance"
+    )
+
+    gender = select_code(
+        "Gender",
+        {"Female": 0, "Male": 1},
+        "gender"
+    )
 
 with c2:
-    special_needs = select_code("Educational special needs", yes_no, "special")
-    scholarship = select_code("Scholarship holder", yes_no, "scholarship")
-    displaced = select_code("Displaced student", yes_no, "displaced")
-    debtor = select_code("Debtor", yes_no, "debtor")
+
+    special_needs = select_code(
+        "Educational special needs",
+        yes_no,
+        "special"
+    )
+
+    scholarship = select_code(
+        "Scholarship holder",
+        yes_no,
+        "scholarship"
+    )
+
+    displaced = select_code(
+        "Displaced student",
+        yes_no,
+        "displaced"
+    )
+
+    debtor = select_code(
+        "Debtor",
+        yes_no,
+        "debtor"
+    )
 
 with c3:
-    course = select_code("Study program", course_options, "course")
+
+    course = select_code(
+        "Study program",
+        course_options,
+        "course"
+    )
+
     previous_qualification = select_code(
-        "Previous qualification", previous_qualification_options, "previous_qualification"
+        "Previous qualification",
+        previous_qualification_options,
+        "previous_qualification"
     )
+
     father_qualification = select_code(
-        "Father's qualification", father_qualification_options, "father_qualification"
+        "Father's qualification",
+        father_qualification_options,
+        "father_qualification"
     )
 
-st.subheader("2. Grades and student age")
-g1, g2, g3 = st.columns(3)
-with g1:
-    previous_grade = st.number_input(
-        "Previous qualification grade", min_value=0.0, max_value=200.0,
-        value=130.0, step=1.0
-    )
-with g2:
-    admission_grade = st.number_input(
-        "Admission grade", min_value=0.0, max_value=200.0,
-        value=130.0, step=1.0
-    )
-with g3:
-    age = st.number_input(
-        "Age at enrollment", min_value=16, max_value=100,
-        value=20, step=1
-    )
 
-st.subheader("3. First-semester academic information")
-s1, s2, s3 = st.columns(3)
-with s1:
-    credited = st.number_input("Curricular units credited", min_value=0, max_value=100, value=0, step=1)
-    enrolled = st.number_input("Curricular units enrolled", min_value=0, max_value=100, value=6, step=1)
-with s2:
-    evaluations = st.number_input("Curricular units evaluated", min_value=0, max_value=100, value=6, step=1)
-    approved = st.number_input("Curricular units approved", min_value=0, max_value=100, value=4, step=1)
-with s3:
-    semester_grade = st.number_input(
-        "First-semester grade", min_value=0.0, max_value=20.0,
-        value=12.0, step=0.5
-    )
-    without_evaluations = st.number_input(
-        "Curricular units without evaluations", min_value=0, max_value=100,
-        value=0, step=1
-    )
+# ---------------------------------------------------------
+# SECTION 2: GRADES AND AGE
+# ---------------------------------------------------------
 
 st.divider()
 
-if st.button("Predict Student Outcome", type="primary", use_container_width=True):
+st.subheader("2. Grades and Student Age")
+
+st.caption(
+    "Select the student's grade instead of entering numerical marks."
+)
+
+g1, g2, g3 = st.columns(3)
+
+with g1:
+
+    previous_grade = select_code(
+        "Previous qualification grade",
+        previous_grade_options,
+        "previous_grade"
+    )
+
+with g2:
+
+    admission_grade = select_code(
+        "Admission grade",
+        previous_grade_options,
+        "admission_grade"
+    )
+
+with g3:
+
+    age = st.number_input(
+        "Age at enrollment",
+        min_value=16,
+        max_value=100,
+        value=20,
+        step=1
+    )
+
+
+# ---------------------------------------------------------
+# SECTION 3: FIRST SEMESTER INFORMATION
+# ---------------------------------------------------------
+
+st.divider()
+
+st.subheader("3. First-Semester Academic Information")
+
+st.caption(
+    "Enter the student's first-semester academic performance."
+)
+
+s1, s2, s3 = st.columns(3)
+
+with s1:
+
+    credited = st.number_input(
+        "Subjects credited",
+        min_value=0,
+        max_value=100,
+        value=0,
+        step=1
+    )
+
+    enrolled = st.number_input(
+        "Subjects enrolled",
+        min_value=0,
+        max_value=100,
+        value=6,
+        step=1
+    )
+
+with s2:
+
+    evaluations = st.number_input(
+        "Subjects evaluated",
+        min_value=0,
+        max_value=100,
+        value=6,
+        step=1
+    )
+
+    approved = st.number_input(
+        "Subjects approved",
+        min_value=0,
+        max_value=100,
+        value=4,
+        step=1
+    )
+
+with s3:
+
+    semester_grade = select_code(
+        "First-semester grade",
+        semester_grade_options,
+        "semester_grade"
+    )
+
+    without_evaluations = st.number_input(
+        "Subjects without evaluations",
+        min_value=0,
+        max_value=100,
+        value=0,
+        step=1
+    )
+
+
+# ---------------------------------------------------------
+# PREDICTION
+# ---------------------------------------------------------
+
+st.divider()
+
+if st.button(
+    "🎓 Predict Student Outcome",
+    type="primary",
+    use_container_width=True
+):
+
     try:
+
         model, scaler, encoder = load_artifacts()
 
         input_values = [
@@ -297,55 +595,108 @@ if st.button("Predict Student Outcome", type="primary", use_container_width=True
             without_evaluations
         ]
 
-        input_df = pd.DataFrame([input_values], columns=FEATURES)
+        input_df = pd.DataFrame(
+            [input_values],
+            columns=FEATURES
+        )
+
         scaled_input = scaler.transform(input_df)
-        probabilities = model.predict(scaled_input, verbose=0)[0]
 
-        predicted_index = int(np.argmax(probabilities))
-        predicted_label = encoder.inverse_transform([predicted_index])[0]
+        probabilities = model.predict(
+            scaled_input,
+            verbose=0
+        )[0]
 
-        st.subheader("Prediction result")
+        predicted_index = int(
+            np.argmax(probabilities)
+        )
+
+        predicted_label = encoder.inverse_transform(
+            [predicted_index]
+        )[0]
+
+        # Result
+
+        st.divider()
+
+        st.subheader("Prediction Result")
+
         st.markdown(
-            f'<div class="result"><h2>{predicted_label}</h2>'
-            f'<p>Predicted academic outcome</p></div>',
+            f"""
+            <div class="result-card">
+                <h2>{predicted_label}</h2>
+                <p>Predicted Academic Outcome</p>
+            </div>
+            """,
             unsafe_allow_html=True
         )
 
-        st.write("### Prediction probabilities")
+        # Probabilities
+
+        st.subheader("Prediction Probabilities")
+
         probability_data = pd.DataFrame({
             "Outcome": encoder.classes_,
             "Probability": probabilities
         })
+
         probability_data["Probability (%)"] = (
             probability_data["Probability"] * 100
         ).round(2)
-        st.bar_chart(probability_data.set_index("Outcome")["Probability (%)"])
+
+        st.bar_chart(
+            probability_data.set_index("Outcome")[
+                "Probability (%)"
+            ]
+        )
+
         st.dataframe(
-            probability_data[["Outcome", "Probability (%)"]],
+            probability_data[
+                ["Outcome", "Probability (%)"]
+            ],
             use_container_width=True,
             hide_index=True
         )
 
         st.caption(
-            "The probabilities are model estimates based on the information entered. "
-            "They should be interpreted as guidance, not certainty."
+            "Probabilities are model estimates based on the "
+            "information entered. They are not guaranteed results."
         )
 
     except Exception as error:
-        st.error(f"Prediction could not be completed: {error}")
-        st.info(
-            "Check that app.py and all three saved model files are in the same "
-            "GitHub repository, and that the model files match this 20-feature model."
+
+        st.error(
+            f"Prediction could not be completed: {error}"
         )
 
-with st.expander("About EduPredict"):
+        st.info(
+            "Check that app.py and all three saved model files "
+            "are available in the same GitHub repository."
+        )
+
+
+# ---------------------------------------------------------
+# ABOUT EDUPREDICT
+# ---------------------------------------------------------
+
+with st.expander("ℹ️ About EduPredict"):
+
     st.write(
-        "EduPredict is an academic outcome prediction prototype developed using "
-        "an Artificial Neural Network (ANN). It uses 20 personal, admission and "
-        "first-semester features to estimate one of three outcomes: Dropout, "
-        "Enrolled or Graduate."
+        "EduPredict is a student academic outcome prediction "
+        "prototype developed using an Artificial Neural Network (ANN)."
     )
+
     st.write(
-        "This tool is intended for educational demonstration and early-support "
-        "exploration. It should not be used as the sole basis for academic decisions."
+        "It uses 20 personal, admission and first-semester "
+        "features to estimate three possible outcomes: "
+        "Dropout, Enrolled or Graduate."
+    )
+
+    st.write(
+        "This project is designed for educational demonstration "
+        "and early academic support exploration."
+    )
+
+    st.caption(
+        "Developed as an Artificial Neural Network and Deep Learning project."
     )
