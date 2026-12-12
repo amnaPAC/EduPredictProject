@@ -20,47 +20,45 @@ st.set_page_config(
 # CUSTOM DESIGN
 # ---------------------------------------------------------
 
-st.markdown("""
-<style>
 
 .stApp {
-    background: #F3F6FA;
+    background: linear-gradient(135deg, #E9EDFF 0%, #F7F8FF 55%, #EEF1FF 100%);
+    color: #14265F;
 }
 
 .block-container {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
     padding-bottom: 3rem;
-    max-width: 1250px;
+    max-width: 1350px;
 }
 
 .hero {
-    background: linear-gradient(110deg, #243B70, #456B9E);
-    padding: 28px 32px;
-    border-radius: 18px;
-    margin-bottom: 22px;
-    box-shadow: 0 4px 15px rgba(30, 50, 90, 0.10);
+    background: linear-gradient(110deg, #192F78, #405BC1, #788BEA);
+    padding: 30px 34px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 18px rgba(32, 52, 130, 0.16);
 }
 
 .hero h1 {
-    color: #FFFFFF;
-    font-size: 36px;
+    color: #FFFFFF !important;
+    font-size: 42px;
     margin: 0;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .hero p {
-    color: #E6EDF7;
-    font-size: 16px;
+    color: #E8ECFF !important;
+    font-size: 17px;
     margin-top: 8px;
-    margin-bottom: 0;
 }
 
-h2, h3 {
-    color: #263B61 !important;
+h1, h2, h3, h4 {
+    color: #172D70 !important;
 }
 
-p, label, .stMarkdown {
-    color: #34445C;
+p, label, .stMarkdown, .stCaption {
+    color: #26396F;
 }
 
 div[data-testid="stSelectbox"],
@@ -69,68 +67,86 @@ div[data-testid="stNumberInput"] {
 }
 
 div[data-baseweb="select"] > div {
-    background-color: #FFFFFF;
-    border-radius: 9px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #C5CEFA !important;
+    border-radius: 10px !important;
+    min-height: 43px;
+}
+
+div[data-baseweb="select"] span {
+    color: #172D70 !important;
+    font-weight: 600;
+}
+
+div[data-testid="stNumberInput"] input {
+    background: #FFFFFF !important;
+    color: #172D70 !important;
+    border: 1px solid #C5CEFA !important;
+    border-radius: 10px !important;
+    font-weight: 600;
 }
 
 input {
-    background-color: #FFFFFF !important;
+    color: #172D70 !important;
 }
-nhi hua kuch bhi aesa 
 
 div[data-testid="stAlert"] {
-    border-radius: 10px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #D5DCFF;
 }
 
 div.stButton > button {
-    background: #365B91;
-    color: white;
+    background: linear-gradient(100deg, #304DB0, #192F87);
+    color: #FFFFFF !important;
     border: none;
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: 0.2s;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(40, 60, 150, 0.18);
 }
 
 div.stButton > button:hover {
-    background: #284773;
-    color: white;
+    background: #172D70;
+    color: #FFFFFF !important;
     border: none;
 }
 
 .result-card {
     background: #FFFFFF;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #DCE4EF;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #CCD4FF;
     text-align: center;
-    box-shadow: 0 3px 12px rgba(30, 50, 90, 0.06);
+    box-shadow: 0 4px 15px rgba(35, 55, 130, 0.09);
 }
 
 .result-card h2 {
-    font-size: 30px;
+    font-size: 34px;
     margin: 0;
-    color: #365B91 !important;
+    color: #243F9A !important;
 }
 
 .result-card p {
-    color: #718096;
-    margin-bottom: 0;
-}
-
-.small-note {
-    color: #718096;
-    font-size: 13px;
+    color: #53658F !important;
 }
 
 div[data-testid="stExpander"] {
     background: #FFFFFF;
-    border-radius: 10px;
+    border: 1px solid #D5DCFF;
+    border-radius: 12px;
 }
 
-</style>
-""", unsafe_allow_html=True)
+div[data-testid="stExpander"] summary p {
+    color: #172D70 !important;
+    font-weight: 600;
+}
+
+hr {
+    border-color: #CBD3FF;
+}
+
 
 
 # ---------------------------------------------------------
