@@ -149,6 +149,38 @@ hr {
     border-color: #CBD3FF;
 }
 
+
+/* Force light dropdown styling */
+
+.stApp {
+    color-scheme: light;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #C5CEFA !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] * {
+    color: #172D70 !important;
+}
+
+div[data-baseweb="popover"] {
+    background-color: #FFFFFF !important;
+}
+
+div[data-baseweb="popover"] li {
+    background-color: #FFFFFF !important;
+    color: #172D70 !important;
+}
+
+div[data-testid="stNumberInput"] button {
+    background-color: #FFFFFF !important;
+    color: #172D70 !important;
+    border-color: #C5CEFA !important;
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
