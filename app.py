@@ -20,6 +20,8 @@ st.set_page_config(
 # CUSTOM DESIGN
 # ---------------------------------------------------------
 
+st.markdown("""
+<style>
 
 .stApp {
     background: linear-gradient(135deg, #E9EDFF 0%, #F7F8FF 55%, #EEF1FF 100%);
@@ -147,7 +149,8 @@ hr {
     border-color: #CBD3FF;
 }
 
-
+</style>
+""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------
 # MODEL FILES
