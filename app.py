@@ -529,7 +529,7 @@ st.divider()
 st.subheader("2. Grades and Student Age")
 
 st.caption(
-    "Select the student's grade instead of entering numerical marks."
+    ""
 )
 
 g1, g2, g3 = st.columns(3)
@@ -577,6 +577,7 @@ s1, s2, s3 = st.columns(3)
 
 with s1:
 
+    st.caption("Subjects already credited to the student.")
     credited = st.number_input(
         "Subjects credited",
         min_value=0,
@@ -585,6 +586,7 @@ with s1:
         step=1
     )
 
+    st.caption("Total subjects the student has registered for.")
     enrolled = st.number_input(
         "Subjects enrolled",
         min_value=0,
@@ -595,6 +597,7 @@ with s1:
 
 with s2:
 
+    st.caption("Subjects in which the student's performance has been checked.")
     evaluations = st.number_input(
         "Subjects evaluated",
         min_value=0,
@@ -603,6 +606,7 @@ with s2:
         step=1
     )
 
+    st.caption("Subjects the student has successfully passed.")
     approved = st.number_input(
         "Subjects approved",
         min_value=0,
@@ -613,12 +617,14 @@ with s2:
 
 with s3:
 
+    st.caption("Overall grade the student received in the first semester.")
     semester_grade = select_code(
         "First-semester grade",
         semester_grade_options,
         "semester_grade"
     )
 
+    st.caption("Subjects for which the student's performance has not been evaluated.")
     without_evaluations = st.number_input(
         "Subjects without evaluations",
         min_value=0,
