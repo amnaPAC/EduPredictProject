@@ -577,13 +577,14 @@ s1, s2, s3 = st.columns(3)
 
 with s1:
 
-    st.caption("Subjects already credited to the student.")
     credited = st.number_input(
         "Subjects credited",
         min_value=0,
         max_value=100,
         value=0,
         step=1
+        st.caption("Subjects already credited to the student.")
+
     )
 
     st.caption("Total subjects the student has registered for.")
