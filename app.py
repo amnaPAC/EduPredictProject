@@ -577,15 +577,26 @@ s1, s2, s3 = st.columns(3)
 
 with s1:
 
-    credited = st.number_input(
-        "Subjects credited",
-        min_value=0,
-        max_value=100,
-        value=0,
-        step=1
-        st.caption("Subjects already credited to the student.")
+    st.markdown(
+    """
+    <div style="font-size: 14px; font-weight: 600;">
+        Subjects credited
+    </div>
+    <div style="font-size: 11px; color: #68738A; margin-bottom: 5px;">
+        Subjects already credited to the student.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
-    )
+credited = st.number_input(
+    " ",
+    min_value=0,
+    max_value=100,
+    value=0,
+    step=1,
+    label_visibility="collapsed"
+)
 
     st.caption("Total subjects the student has registered for.")
     enrolled = st.number_input(
