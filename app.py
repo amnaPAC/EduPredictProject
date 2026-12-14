@@ -577,28 +577,14 @@ s1, s2, s3 = st.columns(3)
 
 with s1:
 
-    st.markdown(
-    """
-    <div style="font-size: 14px; font-weight: 600;">
-        Subjects credited
-    </div>
-    <div style="font-size: 11px; color: #68738A; margin-bottom: 5px;">
-        Subjects already credited to the student.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+    credited = st.number_input(
+        "Subjects credited",
+        min_value=0,
+        max_value=100,
+        value=0,
+        step=1
+    )
 
-credited = st.number_input(
-    " ",
-    min_value=0,
-    max_value=100,
-    value=0,
-    step=1,
-    label_visibility="collapsed"
-)
-
-    st.caption("Total subjects the student has registered for.")
     enrolled = st.number_input(
         "Subjects enrolled",
         min_value=0,
@@ -609,7 +595,6 @@ credited = st.number_input(
 
 with s2:
 
-    st.caption("Subjects in which the student's performance has been checked.")
     evaluations = st.number_input(
         "Subjects evaluated",
         min_value=0,
@@ -618,7 +603,6 @@ with s2:
         step=1
     )
 
-    st.caption("Subjects the student has successfully passed.")
     approved = st.number_input(
         "Subjects approved",
         min_value=0,
@@ -629,14 +613,12 @@ with s2:
 
 with s3:
 
-    st.caption("Overall grade the student received in the first semester.")
     semester_grade = select_code(
         "First-semester grade",
         semester_grade_options,
         "semester_grade"
     )
 
-    st.caption("Subjects for which the student's performance has not been evaluated.")
     without_evaluations = st.number_input(
         "Subjects without evaluations",
         min_value=0,
