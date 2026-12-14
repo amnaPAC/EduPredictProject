@@ -181,6 +181,27 @@ div[data-testid="stNumberInput"] button {
 }
 
 
+/* Fix prediction button text visibility */
+
+div[data-testid="stButton"] button {
+    background: linear-gradient(100deg, #304DB0, #192F87) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+div[data-testid="stButton"] button p,
+div[data-testid="stButton"] button span,
+div[data-testid="stButton"] button div {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+div[data-testid="stButton"] button:hover {
+    background: #172D70 !important;
+    color: #FFFFFF !important;
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
